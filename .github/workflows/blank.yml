@@ -1,42 +1,55 @@
 
 name: CI
 
-# Define quando o workflow será executado
+# Controls when the workflow will run
 on:
+  # Triggers the workflow on push or pull request events,
+  # but only for the "main" branch
   push:
     branches: ["main"]
-
   pull_request:
     branches: ["main"]
 
+  # Allows you to run this workflow manually
   workflow_dispatch:
 
+# A workflow run is made up of one or more jobs
 jobs:
+  # This workflow contains a single job called "build"
   build:
+    # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
+    # Steps represent a sequence of tasks
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # Checks out your repository
+      - uses: actions/checkout@v4
 
-      - name: Run single-line script
+      # Runs a single-line command
+      - name: Run a one-line script
         run: echo "Hello, world!"
 
-      - name: Run multi-line script
+      # Runs a set of commands
+      - name: Run a multi-line script
         run: |
-          echo "Starting build..."
-          echo "Running tests..."
-          echo "Build completed successfully."
+          echo "Add other actions to the build,"
+          echo "Run tests and deploy your project."
 
   deploy-dev:
     needs: build
     runs-on: ubuntu-latest
 
+    # Steps represent a sequence of tasks
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # Checks out your repository
+      - uses: actions/checkout@v4
 
-      - name: Deploy development
+      # Runs a single-line command
+      - name: Run a one-line script
+        run: echo "Hello, world!"
+
+      # Runs a set of commands
+      - name: Run a multi-line script
         run: |
-          echo "Starting development deployment..."
-          echo "Deployment completed."
+          echo "Add other actions to the build,"
+          echo "Run tests and deploy your project."
