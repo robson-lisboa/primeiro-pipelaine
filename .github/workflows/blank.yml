@@ -35,14 +35,15 @@ jobs:
           echo "Add other actions to the build,"
           echo "Run tests and deploy your project."
 
-  
   deploy-dev:
-  
     needs: build
     uses: robson-lisboa/pipeline_templates/.github/workflows/demo-deploy.yml@main
     with:
       variavel-demo: "Demo Dav"
 
+  deploy-dev-local:
+    needs: build
+    runs-on: ubuntu-latest
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -56,7 +57,7 @@ jobs:
       # Runs a set of commands using the runner's shell
       - name: Run a multi-line script
         run: |
-          echo "Add other actions to build,"
+          echo "Add other actions to the build,"
           echo "Run tests and deploy your project."
 
       - name: Run a multi-line script
@@ -64,7 +65,7 @@ jobs:
           echo "Add other actions to the build,"
           echo "Run tests and deploy your project."
 
-deploy-hml:
+  deploy-hml:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
     environment: desenvolvimento
@@ -73,8 +74,6 @@ deploy-hml:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository
-
-
       - name: Run a multi-line script
         run: |
           echo "Add other actions to the build,"
